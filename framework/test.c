@@ -29,10 +29,10 @@ bool test_eval() {
 }
 
 bool test_movesCompare(int intMoves, char* charA, char* charB) {
-    if (strlen(charA) != intMoves * 6) {
+    if (strlen(charA) != intMoves * 3) {
         return false;
         
-    } else if (strlen(charB) != intMoves * 6) {
+    } else if (strlen(charB) != intMoves * 3) {
         return false;
         
     }
@@ -41,8 +41,8 @@ bool test_movesCompare(int intMoves, char* charA, char* charB) {
     int intB[128] = { };
     
     for (int intMove = 0; intMove < intMoves; intMove += 1) {
-        intA[intMove] = (charA[(intMove * 6) + 0] * 1) + (charA[(intMove * 6) + 1] * 100) + (charA[(intMove * 6) + 3] * 10000) + (charA[(intMove * 6) + 4] * 1000000);
-        intB[intMove] = (charB[(intMove * 6) + 0] * 1) + (charB[(intMove * 6) + 1] * 100) + (charB[(intMove * 6) + 3] * 10000) + (charB[(intMove * 6) + 4] * 1000000);
+        intA[intMove] = (charA[(intMove * 3) + 0] * 1) + (charA[(intMove * 3) + 1] * 100);
+        intB[intMove] = (charB[(intMove * 3) + 0] * 1) + (charB[(intMove * 3) + 1] * 100);
     }
     
     for (int intMove = 0; intMove < intMoves - 1; intMove += 1) {
@@ -132,7 +132,7 @@ bool test_movesOrder(int intMoves, char* charMoves) {
     int intEval[128] = { };
     
     for (int intMove = 0; intMove < intMoves; intMove += 1) {
-        four_move(&charMoves[intMove * 6]);
+        four_move(&charMoves[intMove * 3]);
         intEval[intMove] = four_eval();
         four_undo();
     }
